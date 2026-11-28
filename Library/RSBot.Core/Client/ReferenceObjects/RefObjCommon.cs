@@ -121,7 +121,7 @@ public abstract class RefObjCommon : IReference<uint>
 
             bitmap = file.ToImage();
         }
-        catch (Exception ex)
+        catch (System.Exception ex)
         {
             Log.Debug($"[RefObjCommon] Could not load icon '{AssocFileIcon}': {ex.Message}");
         }

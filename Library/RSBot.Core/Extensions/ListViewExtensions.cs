@@ -117,7 +117,7 @@ public static class ListViewExtensions
 
             await listViewItem.LoadItemImage(refItem);
         }
-        catch (Exception ex)
+        catch (System.Exception ex)
         {
             Log.Debug($"[ListView] Could not load the item image for '{good?.RefPackageItemCodeName}': {ex.Message}");
         }
