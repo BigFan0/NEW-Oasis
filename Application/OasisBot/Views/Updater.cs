@@ -17,7 +17,7 @@ public partial class Updater : UIWindow
     /// <summary>
     ///     GitHub update address
     /// </summary>
-    private readonly string _githubUrl = "https://api.github.com/repos/Silkroad-Developer-Community/OasisBot/releases";
+    private readonly string _githubUrl = "https://api.github.com/repos/BigFan0/NEW-Oasis/releases";
 
     /// <summary>
     ///     Localhost update address (for testing)
