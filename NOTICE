@@ -1,0 +1,54 @@
+OasisBot / RSBot
+===============
+
+This repository is a MODIFIED FORK of OasisBot (formerly RSBot), version 2.10.1.
+
+Upstream project: https://github.com/Silkroad-Developer-Community/OasisBot
+Upstream version imported here: OasisBot 2.10.1 (source archive), imported unmodified
+in the commit "Upstream OasisBot 2.10.1 (unmodified)".
+
+Upstream authors and copyright holders
+--------------------------------------
+OasisBot was originally developed by Niklas Goedde (ngoedde / torstmn / Wimbeam)
+and Mahmut YILDIRIM (SDClowen), and is maintained by the Silkroad Developer
+Community. Per-file copyright headers are retained unchanged in the source:
+
+  Copyright (c) 2018-2026 RSBot Team; 2026 Silkroad Developer Community
+
+The UI library SDUI is a separate project, included as the git submodule "SDUI":
+  https://github.com/Silkroad-Developer-Community/SDUI
+It is distributed under its own license, see SDUI/LICENSE.
+
+License
+-------
+This project is licensed under the GNU Affero General Public License, version 3
+(AGPL-3.0). The full license text is in the LICENSE file at the root of this
+repository. Copyright and attribution notices of the upstream project are kept
+intact; the LICENSE file is not modified by this fork.
+
+Because this is a modified version of an AGPL-3.0 program, the complete
+corresponding source for any distributed build is the repository containing this
+NOTICE. Any binary or packaged distribution of this fork must ship this NOTICE
+and the LICENSE file alongside the program.
+
+Modifications made by this fork
+-------------------------------
+Only build, packaging and test infrastructure is changed so far; no upstream
+application source file has been modified. Changes are kept as separate commits
+on top of the unmodified upstream import so they can be reviewed individually:
+
+  - SDUI submodule materialized and pinned (the 2.10.1 source archive shipped an
+    empty SDUI/ directory, so the solution could not be built).
+  - This NOTICE file and a fork section in README.md.
+  - An xunit test project (tests/OasisBot.Tests) wired into the pull request
+    workflow.
+  - LICENSE and NOTICE copied into the build output so that packaged builds
+    (portable zip and installer) include them.
+
+Files with per-file modification notices required by AGPL-3.0 section 5(a) will
+carry them in the commit that first changes them.
+
+Out of scope for this fork
+--------------------------
+Client protection / anti-cheat related code and the launcher authentication
+service are not modified by this fork.
