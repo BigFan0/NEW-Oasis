@@ -111,9 +111,10 @@ public class BotbaseManager
                 }
             }
         }
-        catch
+        catch (Exception ex)
         {
             /* ignore, it's an invalid botbase */
+            Log.Warn($"[BotbaseManager] Could not load botbase from '{file}': {ex.Message}");
         }
 
         return (bots, views);

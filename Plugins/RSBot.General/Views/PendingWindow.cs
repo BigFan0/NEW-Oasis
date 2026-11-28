@@ -118,9 +118,10 @@ public partial class PendingWindow : UIWindowBase
                         await Task.Delay(5000, token);
                     }
                 }
-                catch (TaskCanceledException)
+                catch (TaskCanceledException ex)
                 {
                     // Task stopped
+                    Log.Debug($"[PendingWindow] Clientless queue task stopped: {ex.Message}");
                 }
                 catch (Exception ex)
                 {

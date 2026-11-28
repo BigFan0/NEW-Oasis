@@ -31,7 +31,10 @@ public class Client() : NetBase(isClient: true)
             _listener.Listen(1);
             _listener.BeginAccept(OnClientConnect, null);
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Client] Could not listen on the proxy port: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -48,7 +51,10 @@ public class Client() : NetBase(isClient: true)
 
             _listener.BeginAccept(OnClientConnect, null);
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Client] Could not restart the proxy listener: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -79,7 +85,10 @@ public class Client() : NetBase(isClient: true)
 
             _protocol = null;
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Client] Shutdown of the proxy socket failed: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -156,7 +165,10 @@ public class Client() : NetBase(isClient: true)
                 if (receivedSize != 0 && _socket != null && _socket.Connected)
                     _socket.BeginReceive(_buffer, 0, _buffer.Length, SocketFlags.None, OnBeginReceiveCallback, null);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Log.Debug($"[Client] Could not continue receiving after the handshake failed: {ex.Message}");
+            }
         }
     }
 }

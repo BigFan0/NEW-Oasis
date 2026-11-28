@@ -171,7 +171,10 @@ public partial class Main : DoubleBufferedControl
         {
             UpdateStatistics();
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Warn($"[Statistics] Could not refresh the statistics: {ex.Message}");
+        }
     }
 
     /// <summary>

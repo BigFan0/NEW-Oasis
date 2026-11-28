@@ -133,9 +133,10 @@ public class PluginManager
             foreach (var hook in types)
                 PacketManager.RegisterHook((IPacketHook)Activator.CreateInstance(hook));
         }
-        catch
+        catch (Exception ex)
         {
             /* ignore, it's an invalid extension */
+            Log.Warn($"[PluginManager] Could not load plugin from '{file}': {ex.Message}");
         }
 
         return (plugins, views);

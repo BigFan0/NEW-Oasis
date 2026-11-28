@@ -265,7 +265,10 @@ public class AwaitCallback
                 }
             } while (!invoked && milliseconds > 0 && !cancellationToken.IsCancellationRequested);
         }
-        catch (TaskCanceledException) { }
+        catch (TaskCanceledException ex)
+        {
+            Log.Debug($"[AwaitCallback] Wait cancelled before the response arrived: {ex.Message}");
+        }
 
         lock (_lock)
         {

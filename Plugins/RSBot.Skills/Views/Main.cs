@@ -492,7 +492,10 @@ public partial class Main : DoubleBufferedControl
             listActiveBuffs.Items.Add(item);
             item.LoadSkillImageAsync();
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Warn($"[Skills] Could not add the buff '{buffInfo.Record?.GetRealName()}' to the active buff list: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -526,7 +529,10 @@ public partial class Main : DoubleBufferedControl
                 }
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Warn($"[Skills] Could not remove the buff from the active buff list: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -869,7 +875,10 @@ public partial class Main : DoubleBufferedControl
 
                         skillInfo.Cast(member.Player.UniqueId, true);
                     }
-                    catch { }
+                    catch (Exception ex)
+                    {
+                        Log.Warn($"[Skills] Could not cast the skill on party member '{member?.Name}': {ex.Message}");
+                    }
                 }
             );
         }

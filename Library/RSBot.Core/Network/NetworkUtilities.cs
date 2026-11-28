@@ -27,9 +27,10 @@ internal class NetworkUtilities
                 listener.Stop();
                 return port; // Successfully bound → free
             }
-            catch (SocketException)
+            catch (SocketException ex)
             {
                 // Port already in use
+                Log.Debug($"[NetworkUtilities] Port {port} is not available: {ex.Message}");
             }
         }
 

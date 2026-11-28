@@ -41,7 +41,10 @@ public partial class ConfigDialog : UIWindowBase
 
             comboBoxProxyVersion.SelectedIndex = version == 4 ? 0 : 1;
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Warn($"[ConfigDialog] Could not load the proxy settings from the global config: {ex.Message}");
+        }
     }
 
     private void ConfigDialog_FormClosing(object sender, FormClosingEventArgs e)

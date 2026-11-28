@@ -99,7 +99,10 @@ public class Server : NetBase
             EventManager.FireEvent("OnServerConnected");
             Log.Debug("Server connection established!");
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Server] Could not finish the server connect sequence: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -192,7 +195,10 @@ public class Server : NetBase
                 _socket.Close();
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Server] Error while closing the server socket: {ex.Message}");
+        }
         finally
         {
             _socket = null;

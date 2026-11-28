@@ -193,7 +193,10 @@ public partial class Main : DoubleBufferedControl
             else
                 gfx.DrawImage(img, x - img.Width / 2, y - img.Height / 2);
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Map] Could not draw the map point at {position.X},{position.Y}: {ex.Message}");
+        }
     }
 
     private void DrawRectangleAt(Graphics gfx, Position position, Brush brush, Size size, string label = "")
@@ -212,7 +215,10 @@ public partial class Main : DoubleBufferedControl
 
             gfx.FillRectangle(brush, new RectangleF(new PointF(x, y), size));
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Map] Could not draw the map rectangle at {position.X},{position.Y}: {ex.Message}");
+        }
     }
 
     private void DrawLineAt(Graphics gfx, Position source, Position destination, Pen color)
@@ -249,7 +255,10 @@ public partial class Main : DoubleBufferedControl
             gfx.FillEllipse(brush, new RectangleF(point, new SizeF(diameterF, diameterF)));
             gfx.DrawEllipse(new Pen(color), new RectangleF(point, new SizeF(diameterF, diameterF)));
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[Map] Could not draw the map circle at {position.X},{position.Y}: {ex.Message}");
+        }
     }
 
     /// <summary>

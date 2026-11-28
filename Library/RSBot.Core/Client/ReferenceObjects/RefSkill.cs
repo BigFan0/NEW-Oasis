@@ -37,7 +37,10 @@ public class RefSkill : IReference<uint>
 
             bitmap = file.ToImage();
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Debug($"[RefSkill] Could not load icon '{UI_IconFile}': {ex.Message}");
+        }
         finally
         {
             if (bitmap == null)

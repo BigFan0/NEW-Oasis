@@ -173,7 +173,10 @@ public class NetBase(bool isClient = false)
                     _packetSignal.WaitOne(15);
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Log.Warn($"[NetBase] The packet dispatcher thread stopped unexpectedly: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -205,7 +208,10 @@ public class NetBase(bool isClient = false)
                     {
                         OnPacketReceived(packet);
                     }
-                    catch (Exception) { }
+                    catch (Exception ex)
+                    {
+                        Log.Warn($"[NetBase] Failed to handle incoming packet 0x{packet.Opcode:X4}: {ex.Message}");
+                    }
                 }
             }
 

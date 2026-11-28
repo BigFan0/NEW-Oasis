@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using RSBot.Core;
 using RSBot.Core.Extensions;
 
 namespace RSBot.General.Components;
@@ -118,9 +119,10 @@ internal sealed class ConfiguredProxyBridge
                 {
                     await WriteErrorAsync(client.GetStream(), "502 Bad Gateway");
                 }
-                catch
+                catch (Exception writeError)
                 {
                     // The browser already closed the connection.
+                    Log.Debug($"[ProxyBridge] Could not send the 502 response, the client is gone: {writeError.Message}");
                 }
             }
         }
