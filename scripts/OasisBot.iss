@@ -37,7 +37,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; TODO: move python files to config
 [Files]
 ; Main application and standard data (ignores version to always overwrite core files)
-Source: "..\Build\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "..\Build\User\*, ..\Build\Data\Python\Plugins\*"
+Source: "..\Build\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "..\Build\User\*, ..\Build\Data\Python\Plugins\*, *.pdb, *.exp, *.lib"
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"

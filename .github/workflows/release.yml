@@ -95,7 +95,7 @@ jobs:
         run: |
           msbuild /p:Configuration=Release /p:Platform=x86
           cd Build
-          7z a -tzip -mm=lzma -mx=9 "../OasisBot-Portable-${{ steps.versioning.outputs.version }}.zip" ./*
+          7z a -tzip -mm=lzma -mx=9 "../OasisBot-Portable-${{ steps.versioning.outputs.version }}.zip" ./* -xr!*.pdb -xr!*.exp -xr!*.lib
           cd ..
 
       - name: Build Installer (Inno Setup)

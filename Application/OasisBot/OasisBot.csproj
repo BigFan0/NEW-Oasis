@@ -40,6 +40,14 @@
     <PackageReference Include="pythonnet" Version="3.0.5" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.15.0" />
   </ItemGroup>
+  <Target Name="TrimNonX86NativeRuntimes" BeforeTargets="_CopyFilesMarkedCopyLocal">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths
+        Remove="@(ReferenceCopyLocalPaths)"
+        Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(ReferenceCopyLocalPaths.Identity)', 'runtimes[\\/](?!win-x86[\\/])'))"
+      />
+    </ItemGroup>
+  </Target>
   <Target Name="CopyDependencies" AfterTargets="Build">
     <ItemGroup>
       <DependencyFiles Include="..\..\Dependencies\**\*.*" />
