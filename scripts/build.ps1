@@ -26,9 +26,14 @@ if ($Clean) {
 }
 
 Write-Output "Building with '$Configuration' configuration..."
-$vsPath = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+$vsWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+$vsPath = & $vsWhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
+if (-not $vsPath) {
+    Write-Error "MSBuild not found. Install Visual Studio Build Tools with the '.NET desktop build tools' and 'Desktop development with C++' workloads."
+    exit 1
+}
 $msBuildPath = Join-Path $vsPath "MSBuild\Current\Bin\MSBuild.exe"
-& $msBuildPath /p:Configuration=$Configuration /p:Platform=x86 OasisBot.sln | Tee-Object -FilePath build.log
+& $msBuildPath -restore /p:Configuration=$Configuration /p:Platform=x86 OasisBot.sln | Tee-Object -FilePath build.log
 $buildExitCode = $LASTEXITCODE
 
 if ($Clean) {
