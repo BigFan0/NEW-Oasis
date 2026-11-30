@@ -28,7 +28,7 @@ public partial class EnhanceSettingsView : DoubleBufferedControl
     /// </summary>
     public EnhanceSettingsView()
     {
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         InitializeComponent();
         SetStyle(
             ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer,

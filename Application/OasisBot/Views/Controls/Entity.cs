@@ -12,7 +12,7 @@ public partial class Entity : DoubleBufferedControl
 {
     public Entity()
     {
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         InitializeComponent();
         SubscribeEvents();
     }

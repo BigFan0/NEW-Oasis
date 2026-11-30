@@ -12,7 +12,7 @@ public partial class QuestItem : DoubleBufferedControl
 {
     public QuestItem(uint questId)
     {
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         QuestId = questId;
 
         InitializeComponent();

@@ -34,7 +34,7 @@ public partial class PendingWindow : UIWindowBase
     public PendingWindow()
     {
         InitializeComponent();
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         Text = "Pending";
 
         EventManager.SubscribeEvent("OnClock", OnClock);

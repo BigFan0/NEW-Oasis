@@ -44,7 +44,7 @@ public partial class Main : UIWindow
     public Main()
     {
         InitializeComponent();
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         SystemEvents.UserPreferenceChanged += SystemEvents_UserPreferenceChanged;
         RegisterEvents();
 

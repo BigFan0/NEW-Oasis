@@ -25,7 +25,7 @@ public partial class SplashScreen : UIWindow
 
         ColorScheme.BackColor = Main.DarkThemeColor;
         BackColor = Main.DarkThemeColor;
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
 
         _mainForm = mainForm;
 

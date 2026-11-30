@@ -13,7 +13,7 @@ public partial class Transport : CosControlBase
     public Transport()
     {
         InitializeComponent();
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
 
         SubscribeEvents();
         MiniCosControl.Satiety.Visible = false;

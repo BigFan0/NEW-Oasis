@@ -24,7 +24,7 @@ public partial class CosController : DoubleBufferedControl
         SetStyle(ControlStyles.AllPaintingInWmPaint, true);
         InitializeComponent();
 
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         Visible = false;
 
         _cachedControls = new Dictionary<string, CosControlBase>();

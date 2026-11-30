@@ -42,7 +42,7 @@ public partial class Updater : UIWindow
     public Updater()
     {
         InitializeComponent();
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
     }
 
     /// <summary>

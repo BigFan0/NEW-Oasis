@@ -40,7 +40,7 @@ public partial class AttributeInfoPanel : DoubleBufferedControl
         int maxValue = 22
     )
     {
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
 
         InitializeComponent();
 

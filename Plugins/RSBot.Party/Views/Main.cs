@@ -49,7 +49,7 @@ public partial class Main : DoubleBufferedControl
 
         _selectedBuffingGroup = new ListViewItem();
         _buffings = new List<BuffingPartyMember>();
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
         cbPartySearchPurpose.SelectedIndex = 0;
 
         SubscribeEvents();

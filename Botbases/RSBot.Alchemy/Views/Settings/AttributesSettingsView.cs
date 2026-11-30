@@ -22,7 +22,7 @@ public partial class AttributesSettingsView : DoubleBufferedControl
     {
         InitializeComponent();
 
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
 
         EventManager.SubscribeEvent("OnEnterGame", SubscribeMainFormEvents);
     }

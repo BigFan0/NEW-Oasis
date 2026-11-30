@@ -33,7 +33,7 @@ public partial class MagicOptionsSettingsView : DoubleBufferedControl
     /// </summary>
     public MagicOptionsSettingsView()
     {
-        CheckForIllegalCrossThreadCalls = false;
+        global::RSBot.Core.UiThreadGuard.Apply();
 
         InitializeComponent();
 
