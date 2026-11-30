@@ -999,17 +999,20 @@ public partial class Main : UIWindow
     /// <param name="info">The information.</param>
     private void OnLoadDivisionInfo(DivisionInfo info)
     {
-        comboDivision.Items.Clear();
-        foreach (var divInfo in info.Divisions)
-            comboDivision.Items.Add(divInfo.Name);
+        this.SafeInvoke(() =>
+        {
+            comboDivision.Items.Clear();
+            foreach (var divInfo in info.Divisions)
+                comboDivision.Items.Add(divInfo.Name);
 
-        var divisionIndex = GlobalConfig.Get<int>("RSBot.DivisionIndex");
+            var divisionIndex = GlobalConfig.Get<int>("RSBot.DivisionIndex");
 
-        if (comboDivision.Items.Count >= info.Divisions.Count)
-            comboDivision.SelectedIndex = comboDivision.SelectedIndex =
-                comboDivision.Items.Count - 1 >= divisionIndex ? divisionIndex : 0;
+            if (comboDivision.Items.Count >= info.Divisions.Count)
+                comboDivision.SelectedIndex = comboDivision.SelectedIndex =
+                    comboDivision.Items.Count - 1 >= divisionIndex ? divisionIndex : 0;
 
-        PopulateServerCombobox(info);
+            PopulateServerCombobox(info);
+        });
     }
 
     /// <summary>
