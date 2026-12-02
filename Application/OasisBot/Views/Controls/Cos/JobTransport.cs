@@ -51,13 +51,16 @@ public partial class JobTransport : CosControlBase
     /// </summary>
     private void OnUpdateJobTransportHealth()
     {
-        if (Game.Player.JobTransport == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.JobTransport == null)
+                return;
 
-        progressHP.Value = Game.Player.JobTransport.Health;
-        progressHP.Maximum = Game.Player.JobTransport.MaxHealth;
+            progressHP.Value = Game.Player.JobTransport.Health;
+            progressHP.Maximum = Game.Player.JobTransport.MaxHealth;
 
-        MiniCosControl.Hp.Value = Game.Player.JobTransport.Health;
-        MiniCosControl.Hp.Maximum = Game.Player.JobTransport.MaxHealth;
+            MiniCosControl.Hp.Value = Game.Player.JobTransport.Health;
+            MiniCosControl.Hp.Maximum = Game.Player.JobTransport.MaxHealth;
+        });
     }
 }

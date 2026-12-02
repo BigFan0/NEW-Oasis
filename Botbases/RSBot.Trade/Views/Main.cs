@@ -33,22 +33,25 @@ public partial class Main : DoubleBufferedControl
 
     private void OnUpdateJobInfo()
     {
-        if (Game.Player.TradeInfo == null)
-            return;
-
-        if (Game.Player.JobInformation.Type == JobType.None)
+        this.SafeInvoke(() =>
         {
-            lblJobExp.Text = "0";
-            lblJobLevel.Text = "0";
-            lblJobAlias.Text = "<none>";
+            if (Game.Player.TradeInfo == null)
+                return;
 
-            return;
-        }
+            if (Game.Player.JobInformation.Type == JobType.None)
+            {
+                lblJobExp.Text = "0";
+                lblJobLevel.Text = "0";
+                lblJobAlias.Text = "<none>";
 
-        lblTradeScale.Text = new string('■', Game.Player.TradeInfo.Scale);
-        lblJobExp.Text = Game.Player.JobInformation.Experience.ToString();
-        lblJobAlias.Text = Game.Player.JobInformation.Name;
-        lblJobLevel.Text = Game.Player.JobInformation.Level.ToString();
+                return;
+            }
+
+            lblTradeScale.Text = new string('■', Game.Player.TradeInfo.Scale);
+            lblJobExp.Text = Game.Player.JobInformation.Experience.ToString();
+            lblJobAlias.Text = Game.Player.JobInformation.Name;
+            lblJobLevel.Text = Game.Player.JobInformation.Level.ToString();
+        });
     }
 
     private void OnTalkToNpc(uint uniqueId)

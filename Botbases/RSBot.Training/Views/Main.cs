@@ -131,14 +131,17 @@ public partial class Main : DoubleBufferedControl
     /// <param name="path"></param>
     private void OnSaveScript(int ownerId, string path)
     {
-        if (IsDisposed || Disposing)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (IsDisposed || Disposing)
+                return;
 
-        if (ownerId != ScriptRecorderOwnerId)
-            return;
+            if (ownerId != ScriptRecorderOwnerId)
+                return;
 
-        txtWalkscript.Text = path;
-        PlayerConfig.Set("RSBot.Walkback.File", txtWalkscript.Text);
+            txtWalkscript.Text = path;
+            PlayerConfig.Set("RSBot.Walkback.File", txtWalkscript.Text);
+        });
     }
 
     /// <summary>
@@ -147,17 +150,20 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     private void OnSetTrainingArea()
     {
-        if (IsDisposed || Disposing)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (IsDisposed || Disposing)
+                return;
 
-        var area = Kernel.Bot.Botbase.Area;
+            var area = Kernel.Bot.Botbase.Area;
 
-        txtXCoord.Text = area.Position.X.ToString("0.0");
-        txtYCoord.Text = area.Position.Y.ToString("0.0");
-        txtRadius.Text = area.Radius.ToString();
-        txtRegion.Text = area.Position.Region.Id.ToString();
+            txtXCoord.Text = area.Position.X.ToString("0.0");
+            txtYCoord.Text = area.Position.Y.ToString("0.0");
+            txtRadius.Text = area.Radius.ToString();
+            txtRegion.Text = area.Position.Region.Id.ToString();
 
-        EventManager.FireEvent("AppendScriptCommand", area.GetScriptLine());
+            EventManager.FireEvent("AppendScriptCommand", area.GetScriptLine());
+        });
     }
 
     /// <summary>
@@ -372,18 +378,21 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     private void OnLoadCharacter()
     {
-        if (IsDisposed || Disposing)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (IsDisposed || Disposing)
+                return;
 
-        var area = Kernel.Bot.Botbase.Area;
-        //Training Area
-        txtXCoord.Text = area.Position.X.ToString("0.0");
-        txtYCoord.Text = area.Position.Y.ToString("0.0");
-        txtRadius.Text = area.Radius.ToString();
-        txtRegion.Text = area.Position.Region.Id.ToString();
-        //Walkback
-        txtWalkscript.Text = PlayerConfig.Get<string>("RSBot.Walkback.File");
-        btnRemove.Visible = !string.IsNullOrEmpty(txtWalkscript.Text);
+            var area = Kernel.Bot.Botbase.Area;
+            //Training Area
+            txtXCoord.Text = area.Position.X.ToString("0.0");
+            txtYCoord.Text = area.Position.Y.ToString("0.0");
+            txtRadius.Text = area.Radius.ToString();
+            txtRegion.Text = area.Position.Region.Id.ToString();
+            //Walkback
+            txtWalkscript.Text = PlayerConfig.Get<string>("RSBot.Walkback.File");
+            btnRemove.Visible = !string.IsNullOrEmpty(txtWalkscript.Text);
+        });
     }
 
     private void buttonSelectTrainingArea_Click(object sender, EventArgs e)

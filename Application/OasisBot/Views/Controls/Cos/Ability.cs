@@ -27,10 +27,13 @@ public partial class Ability : CosControlBase
 
     private void OnAbilityPetNameChange()
     {
-        if (Game.Player.AbilityPet == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.AbilityPet == null)
+                return;
 
-        lblPetName.Text = Game.Player.AbilityPet.Name;
+            lblPetName.Text = Game.Player.AbilityPet.Name;
+        });
     }
 
     public override void Initialize()

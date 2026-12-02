@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
+using RSBot.Core;
 using RSBot.Core.Event;
 using SDUI.Controls;
 using CosAbility = RSBot.Core.Objects.Cos.Ability;
@@ -43,11 +44,14 @@ public partial class CosController : DoubleBufferedControl
 
     private void OnAgentServerDisconnected()
     {
-        panel.Controls.Clear();
-        panelTopCenter.Controls.Clear();
-        _cachedControls.Clear();
-        _selectedIndex = 0;
-        Visible = false;
+        this.SafeInvoke(() =>
+        {
+            panel.Controls.Clear();
+            panelTopCenter.Controls.Clear();
+            _cachedControls.Clear();
+            _selectedIndex = 0;
+            Visible = false;
+        });
     }
 
     private void OnSummonCos(CosBase obj)

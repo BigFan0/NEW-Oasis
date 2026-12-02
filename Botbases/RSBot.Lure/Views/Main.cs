@@ -31,15 +31,18 @@ public partial class Main : DoubleBufferedControl
 
     private void OnSaveScript(int ownerId, string path)
     {
-        if (IsDisposed || Disposing)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (IsDisposed || Disposing)
+                return;
 
-        if (ownerId != ScriptRecorderOwnerId)
-            return;
+            if (ownerId != ScriptRecorderOwnerId)
+                return;
 
-        radioUseScript.Checked = true;
-        txtScriptPath.Text = path;
-        LureConfig.SelectedScriptPath = txtScriptPath.Text;
+            radioUseScript.Checked = true;
+            txtScriptPath.Text = path;
+            LureConfig.SelectedScriptPath = txtScriptPath.Text;
+        });
     }
 
     private void OnLoadCharacter()

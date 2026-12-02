@@ -309,37 +309,40 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     private void OnLoadCharacter()
     {
-        listViewGroups.Items.Clear();
-
-        var selectedGroup = PartyManager.GetSelectedGroup();
-
-        LoadBuffingMembers();
-        var groups = LoadBuffingGroups();
-        if (groups.Length == 0)
+        this.SafeInvoke(() =>
         {
-            var item = listViewGroups.Items.Add("Default", "Default", 0);
-            item.SubItems.Add("0");
-            item.Selected = true;
-            _selectedBuffingGroup = item;
+            listViewGroups.Items.Clear();
 
-            SaveBuffingGroups();
-        }
-        else
-        {
-            foreach (var group in groups)
+            var selectedGroup = PartyManager.GetSelectedGroup();
+
+            LoadBuffingMembers();
+            var groups = LoadBuffingGroups();
+            if (groups.Length == 0)
             {
-                var item = listViewGroups.Items.Add(group, group, 0);
+                var item = listViewGroups.Items.Add("Default", "Default", 0);
                 item.SubItems.Add("0");
+                item.Selected = true;
+                _selectedBuffingGroup = item;
 
-                if (group == selectedGroup)
+                SaveBuffingGroups();
+            }
+            else
+            {
+                foreach (var group in groups)
                 {
-                    item.Selected = true;
-                    _selectedBuffingGroup = item;
+                    var item = listViewGroups.Items.Add(group, group, 0);
+                    item.SubItems.Add("0");
+
+                    if (group == selectedGroup)
+                    {
+                        item.Selected = true;
+                        _selectedBuffingGroup = item;
+                    }
                 }
             }
-        }
 
-        RefreshGroupMembers();
+            RefreshGroupMembers();
+        });
     }
 
     /// <summary>
@@ -435,6 +438,11 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     public void OnPartyData()
     {
+        this.SafeInvoke(OnPartyDataCore);
+    }
+
+    private void OnPartyDataCore()
+    {
         listParty.BeginUpdate();
         try
         {
@@ -477,79 +485,94 @@ public partial class Main : DoubleBufferedControl
 
     private void OnChangePartyEntry()
     {
-        Log.NotifyLang("FormedPartyChanged", Bundle.Container.PartyMatching.Id);
+        this.SafeInvoke(() =>
+        {
+            Log.NotifyLang("FormedPartyChanged", Bundle.Container.PartyMatching.Id);
 
-        if (tabMain.SelectedTab == tpPartyMatching)
-            RequestPartyList();
+            if (tabMain.SelectedTab == tpPartyMatching)
+                RequestPartyList();
+        });
     }
 
     private void OnDeletePartyEntry()
     {
-        if (
-            tabMain.SelectedTab == tpPartyMatching
-            && lvPartyMatching.Items.Count > 0
-            && lvPartyMatching.Items[0].Name == Bundle.Container.PartyMatching.Id.ToString()
-        )
-            lvPartyMatching.Items.Remove(lvPartyMatching.Items[0]);
+        this.SafeInvoke(() =>
+        {
+            if (
+                tabMain.SelectedTab == tpPartyMatching
+                && lvPartyMatching.Items.Count > 0
+                && lvPartyMatching.Items[0].Name == Bundle.Container.PartyMatching.Id.ToString()
+            )
+                lvPartyMatching.Items.Remove(lvPartyMatching.Items[0]);
 
-        btnPartyMatchForm.Enabled = true;
-        btnPartyMatchChangeEntry.Enabled = false;
-        btnPartyMatchDeleteEntry.Enabled = false;
-        btnJoinFormedParty.Enabled = true;
-        grbAutoPartySettings.Enabled = true;
+            btnPartyMatchForm.Enabled = true;
+            btnPartyMatchChangeEntry.Enabled = false;
+            btnPartyMatchDeleteEntry.Enabled = false;
+            btnJoinFormedParty.Enabled = true;
+            grbAutoPartySettings.Enabled = true;
+        });
     }
 
     private void OnCreatePartyEntry()
     {
-        Log.NotifyLang("FormedPartyEntry", Bundle.Container.PartyMatching.Id);
+        this.SafeInvoke(() =>
+        {
+            Log.NotifyLang("FormedPartyEntry", Bundle.Container.PartyMatching.Id);
 
-        btnPartyMatchChangeEntry.Enabled = true;
-        btnPartyMatchDeleteEntry.Enabled = true;
-        btnPartyMatchForm.Enabled = false;
-        btnJoinFormedParty.Enabled = false;
-        grbAutoPartySettings.Enabled = false;
+            btnPartyMatchChangeEntry.Enabled = true;
+            btnPartyMatchDeleteEntry.Enabled = true;
+            btnPartyMatchForm.Enabled = false;
+            btnJoinFormedParty.Enabled = false;
+            grbAutoPartySettings.Enabled = false;
 
-        _applySettings = false;
-        checkCurrentAllowInvitations.Checked = Game.Party.Settings.AllowInvitation;
-        checkCurrentAutoShareEXP.Checked = Game.Party.Settings.ExperienceAutoShare;
-        checkCurrentAutoShareItems.Checked = Game.Party.Settings.ItemAutoShare;
-        _applySettings = true;
+            _applySettings = false;
+            checkCurrentAllowInvitations.Checked = Game.Party.Settings.AllowInvitation;
+            checkCurrentAutoShareEXP.Checked = Game.Party.Settings.ExperienceAutoShare;
+            checkCurrentAutoShareItems.Checked = Game.Party.Settings.ItemAutoShare;
+            _applySettings = true;
 
-        if (tabMain.SelectedTab == tpPartyMatching)
-            RequestPartyList();
+            if (tabMain.SelectedTab == tpPartyMatching)
+                RequestPartyList();
+        });
     }
 
     private void OnPartyMemberJoin(PartyMember member)
     {
         Log.NotifyLang("UserJoinedParty", member.Name);
-        AddNewPartyMember(member);
+        this.SafeInvoke(() => AddNewPartyMember(member));
     }
 
     private void OnPartyMemberLeave(PartyMember member)
     {
         Log.NotifyLang("UserLeftParty", member.Name);
 
-        listParty.Items.RemoveByKey(member.Name);
+        this.SafeInvoke(() =>
+        {
+            listParty.Items.RemoveByKey(member.Name);
 
-        if (Bundle.Container.PartyMatching.Config.AutoReform)
-            if (
-                Game.Party != null
-                && !Bundle.Container.PartyMatching.HasMatchingEntry
-                && Game.Party.Members?.Count < Game.Party.Settings.MaxMember
-            )
-                Bundle.Container.PartyMatching.Create();
+            if (Bundle.Container.PartyMatching.Config.AutoReform)
+                if (
+                    Game.Party != null
+                    && !Bundle.Container.PartyMatching.HasMatchingEntry
+                    && Game.Party.Members?.Count < Game.Party.Settings.MaxMember
+                )
+                    Bundle.Container.PartyMatching.Create();
+        });
     }
 
     private void OnPartyMemberBanned(PartyMember member)
     {
         Log.NotifyLang("UserBannedParty", member.Name);
 
-        if (member.Name != Game.Player.Name)
+        this.SafeInvoke(() =>
         {
-            listParty.Items.RemoveByKey(member.Name);
-        }
-        else
-            OnPartyDismiss();
+            if (member.Name != Game.Player.Name)
+            {
+                listParty.Items.RemoveByKey(member.Name);
+            }
+            else
+                OnPartyDismiss();
+        });
     }
 
     /// <summary>
@@ -595,16 +618,19 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     public void OnPartyDismiss()
     {
-        if (!Game.Ready)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (!Game.Ready)
+                return;
 
-        btnLeaveParty.Enabled = false;
-        menuLeave.Enabled = false;
-        lblLeader.Text = LanguageManager.GetLang("NotInParty");
-        listParty.Items.Clear();
-        Game.Party?.Clear();
-        Log.NotifyLang("PartyDismissed");
-        OnDeletePartyEntry();
+            btnLeaveParty.Enabled = false;
+            menuLeave.Enabled = false;
+            lblLeader.Text = LanguageManager.GetLang("NotInParty");
+            listParty.Items.Clear();
+            Game.Party?.Clear();
+            Log.NotifyLang("PartyDismissed");
+            OnDeletePartyEntry();
+        });
     }
 
     /// <summary>

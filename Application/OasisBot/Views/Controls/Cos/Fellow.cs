@@ -36,10 +36,13 @@ public partial class Fellow : CosControlBase
     /// </summary>
     private void OnFellowNameChange()
     {
-        if (Game.Player.Fellow == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Fellow == null)
+                return;
 
-        lblPetName.Text = Game.Player.Fellow.Name;
+            lblPetName.Text = Game.Player.Fellow.Name;
+        });
     }
 
     /// <summary>
@@ -47,19 +50,22 @@ public partial class Fellow : CosControlBase
     /// </summary>
     private void OnFellowLevelUp()
     {
-        if (Game.Player.Fellow == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Fellow == null)
+                return;
 
-        labelLevel.Text = "lv." + Game.Player.Fellow.Level;
-        MiniCosControl.Level.Text = labelLevel.Text;
+            labelLevel.Text = "lv." + Game.Player.Fellow.Level;
+            MiniCosControl.Level.Text = labelLevel.Text;
 
-        progressBarStoredSp.Value = Game.Player.Fellow.StoredSp;
-        progressBarStoredSp.Maximum = Game.Player.Fellow.MaxStoredSp;
+            progressBarStoredSp.Value = Game.Player.Fellow.StoredSp;
+            progressBarStoredSp.Maximum = Game.Player.Fellow.MaxStoredSp;
 
-        OnFellowNameChange();
-        OnFellowHealthUpdate();
-        OnFellowSatietyUpdate();
-        OnFellowExperienceUpdate();
+            OnFellowNameChange();
+            OnFellowHealthUpdate();
+            OnFellowSatietyUpdate();
+            OnFellowExperienceUpdate();
+        });
     }
 
     /// <summary>
@@ -67,14 +73,17 @@ public partial class Fellow : CosControlBase
     /// </summary>
     private void OnFellowHealthUpdate()
     {
-        if (Game.Player.Fellow == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Fellow == null)
+                return;
 
-        progressHP.Value = Game.Player.Fellow.Health;
-        progressHP.Maximum = Game.Player.Fellow.MaxHealth;
+            progressHP.Value = Game.Player.Fellow.Health;
+            progressHP.Maximum = Game.Player.Fellow.MaxHealth;
 
-        MiniCosControl.Hp.Value = Game.Player.Fellow.Health;
-        MiniCosControl.Hp.Maximum = Game.Player.Fellow.MaxHealth;
+            MiniCosControl.Hp.Value = Game.Player.Fellow.Health;
+            MiniCosControl.Hp.Maximum = Game.Player.Fellow.MaxHealth;
+        });
     }
 
     /// <summary>
@@ -82,11 +91,14 @@ public partial class Fellow : CosControlBase
     /// </summary>
     private void OnFellowExperienceUpdate()
     {
-        if (Game.Player.Fellow == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Fellow == null)
+                return;
 
-        progressEXP.Value = Game.Player.Fellow.Experience;
-        progressEXP.Maximum = Game.Player.Fellow.MaxExperience;
+            progressEXP.Value = Game.Player.Fellow.Experience;
+            progressEXP.Maximum = Game.Player.Fellow.MaxExperience;
+        });
     }
 
     /// <summary>
@@ -94,14 +106,17 @@ public partial class Fellow : CosControlBase
     /// </summary>
     private void OnFellowSatietyUpdate()
     {
-        if (Game.Player.Fellow == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Fellow == null)
+                return;
 
-        progressSatiety.Value = Game.Player.Fellow.Satiety;
-        progressSatiety.Maximum = 36000;
+            progressSatiety.Value = Game.Player.Fellow.Satiety;
+            progressSatiety.Maximum = 36000;
 
-        MiniCosControl.Satiety.Value = Game.Player.Fellow.Satiety;
-        MiniCosControl.Satiety.Maximum = 36000;
+            MiniCosControl.Satiety.Value = Game.Player.Fellow.Satiety;
+            MiniCosControl.Satiety.Maximum = 36000;
+        });
     }
 
     public override void Initialize()

@@ -144,7 +144,10 @@ public partial class Main : UIWindow
 
     private void OnAddSidebarElement(Control obj)
     {
-        pSidebarCustom.Controls.Add(obj);
+        this.SafeInvoke(() =>
+        {
+            pSidebarCustom.Controls.Add(obj);
+        });
     }
 
     private void OnShowScriptRecorder(int ownerId, bool startRecording)
@@ -895,9 +898,12 @@ public partial class Main : UIWindow
     /// </summary>
     private void OnStartBot()
     {
-        btnStartStop.Text = LanguageManager.GetLang("StopBot");
-        if (btnStartSetArea != null)
-            btnStartSetArea.Enabled = false;
+        this.SafeInvoke(() =>
+        {
+            btnStartStop.Text = LanguageManager.GetLang("StopBot");
+            if (btnStartSetArea != null)
+                btnStartSetArea.Enabled = false;
+        });
     }
 
     /// <summary>
@@ -905,9 +911,12 @@ public partial class Main : UIWindow
     /// </summary>
     private void OnStopBot()
     {
-        btnStartStop.Text = LanguageManager.GetLang("StartBot");
-        if (btnStartSetArea != null)
-            btnStartSetArea.Enabled = true;
+        this.SafeInvoke(() =>
+        {
+            btnStartStop.Text = LanguageManager.GetLang("StartBot");
+            if (btnStartSetArea != null)
+                btnStartSetArea.Enabled = true;
+        });
     }
 
     /// <summary>
@@ -915,31 +924,34 @@ public partial class Main : UIWindow
     /// </summary>
     private void OnLoadBotbases()
     {
-        if (Kernel.BotbaseManager.Bots == null || Kernel.BotbaseManager.Bots.Count == 0)
+        this.SafeInvoke(() =>
         {
-            var title = LanguageManager.GetLang("NoBotbaseDetected");
-            var message = LanguageManager.GetLang("NoBotbaseDetectedDesc");
-            var messageResult = MessageBox.Show(
-                message,
-                title,
-                MessageBoxButtons.AbortRetryIgnore,
-                MessageBoxIcon.Error
-            );
+            if (Kernel.BotbaseManager.Bots == null || Kernel.BotbaseManager.Bots.Count == 0)
+            {
+                var title = LanguageManager.GetLang("NoBotbaseDetected");
+                var message = LanguageManager.GetLang("NoBotbaseDetectedDesc");
+                var messageResult = MessageBox.Show(
+                    message,
+                    title,
+                    MessageBoxButtons.AbortRetryIgnore,
+                    MessageBoxIcon.Error
+                );
 
-            if (messageResult == DialogResult.Retry)
-                Kernel.BotbaseManager.LoadAssemblies();
-            else if (messageResult == DialogResult.Abort)
-                Environment.Exit(-1);
-        }
+                if (messageResult == DialogResult.Retry)
+                    Kernel.BotbaseManager.LoadAssemblies();
+                else if (messageResult == DialogResult.Abort)
+                    Environment.Exit(-1);
+            }
 
-        foreach (var bot in Kernel.BotbaseManager.BotsViews)
-        {
-            var item = new ToolStripMenuItem { Name = bot.Value.Name, Text = bot.Value.DisplayName };
-            item.Click += Item_Click;
-            botsToolStripMenuItem.DropDown.Items.Add(item);
-        }
+            foreach (var bot in Kernel.BotbaseManager.BotsViews)
+            {
+                var item = new ToolStripMenuItem { Name = bot.Value.Name, Text = bot.Value.DisplayName };
+                item.Click += Item_Click;
+                botsToolStripMenuItem.DropDown.Items.Add(item);
+            }
 
-        SelectBotbase(GlobalConfig.Get("RSBot.BotName", "RSBot.Training"));
+            SelectBotbase(GlobalConfig.Get("RSBot.BotName", "RSBot.Training"));
+        });
     }
 
     /// <summary>
@@ -959,21 +971,24 @@ public partial class Main : UIWindow
     /// </summary>
     private void OnAgentServerDisconnected()
     {
-        foreach (Control control in windowPageControl.Controls)
+        this.SafeInvoke(() =>
         {
-            if (!control.Controls.ContainsKey("overlay"))
-                continue;
+            foreach (Control control in windowPageControl.Controls)
+            {
+                if (!control.Controls.ContainsKey("overlay"))
+                    continue;
 
-            control.Enabled = false;
-            control.Controls["overlay"].Show();
-        }
+                control.Enabled = false;
+                control.Controls["overlay"].Show();
+            }
 
-        var disconnectedText = LanguageManager.GetLang("Disconnected");
-        if (!Text.EndsWith(disconnectedText))
-        {
-            Text = $@"OasisBot - {_playerName} - {disconnectedText}";
-            notifyIcon.Text = Text;
-        }
+            var disconnectedText = LanguageManager.GetLang("Disconnected");
+            if (!Text.EndsWith(disconnectedText))
+            {
+                Text = $@"OasisBot - {_playerName} - {disconnectedText}";
+                notifyIcon.Text = Text;
+            }
+        });
     }
 
     /// <summary>
@@ -982,7 +997,10 @@ public partial class Main : UIWindow
     /// <param name="text">The text.</param>
     private void OnChangeStatusText(string text)
     {
-        lblIngameStatus.Text = text;
+        this.SafeInvoke(() =>
+        {
+            lblIngameStatus.Text = text;
+        });
     }
 
     /// <summary>
@@ -1020,27 +1038,30 @@ public partial class Main : UIWindow
     /// </summary>
     private void OnLoadCharacter()
     {
-        foreach (Control control in windowPageControl.Controls)
+        this.SafeInvoke(() =>
         {
-            control.Enabled = true;
+            foreach (Control control in windowPageControl.Controls)
+            {
+                control.Enabled = true;
 
-            control.Controls["overlay"]?.Hide();
-        }
+                control.Controls["overlay"]?.Hide();
+            }
 
-        foreach (ToolStripItem item in menuPlugins.DropDownItems)
-            item.Enabled = true;
+            foreach (ToolStripItem item in menuPlugins.DropDownItems)
+                item.Enabled = true;
 
-        _playerName = Game.Player.Name;
-        Text = $@"OasisBot - {_playerName}";
-        notifyIcon.Text = Text;
+            _playerName = Game.Player.Name;
+            Text = $@"OasisBot - {_playerName}";
+            notifyIcon.Text = Text;
 
-        if (Game.Clientless)
-            Text += " [Clientless]";
+            if (Game.Clientless)
+                Text += " [Clientless]";
 
-        if (Kernel.Debug)
-            Text += $@" [JID = {Game.Player.JID}]";
+            if (Kernel.Debug)
+                Text += $@" [JID = {Game.Player.JID}]";
 
-        ApplyPlayerConfig();
+            ApplyPlayerConfig();
+        });
     }
 
     /// <summary>

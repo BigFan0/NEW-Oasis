@@ -36,22 +36,34 @@ public partial class Character : DoubleBufferedControl
 
     private void OnLevelUp(byte oldLevel)
     {
-        lblLevel.Text = $"lv.{Game.Player.Level}";
+        this.SafeInvoke(() =>
+        {
+            lblLevel.Text = $"lv.{Game.Player.Level}";
+        });
     }
 
     private void OnInitialized()
     {
-        lblPlayerName.Text = LanguageManager.GetLang("LabelPlayerName");
+        this.SafeInvoke(() =>
+        {
+            lblPlayerName.Text = LanguageManager.GetLang("LabelPlayerName");
+        });
     }
 
     private void OnUpdateSP()
     {
-        lblSP.Text = Game.Player.SkillPoints.ToString("#,#0");
+        this.SafeInvoke(() =>
+        {
+            lblSP.Text = Game.Player.SkillPoints.ToString("#,#0");
+        });
     }
 
     private void OnUpdateGold()
     {
-        lblGold.Text = Game.Player.Gold.ToString("#,#0");
+        this.SafeInvoke(() =>
+        {
+            lblGold.Text = Game.Player.Gold.ToString("#,#0");
+        });
     }
 
     /// <summary>
@@ -59,19 +71,22 @@ public partial class Character : DoubleBufferedControl
     /// </summary>
     private void OnLoadCharacterStats()
     {
-        lblInt.Text = Game.Player.Intelligence.ToString();
-        lblStr.Text = Game.Player.Strength.ToString();
+        this.SafeInvoke(() =>
+        {
+            lblInt.Text = Game.Player.Intelligence.ToString();
+            lblStr.Text = Game.Player.Strength.ToString();
 
-        if (Game.Player.MaximumHealth == 0)
-            return;
+            if (Game.Player.MaximumHealth == 0)
+                return;
 
-        if (Game.Player.MaximumMana == 0)
-            return;
+            if (Game.Player.MaximumMana == 0)
+                return;
 
-        progressHP.Maximum = Game.Player.MaximumHealth;
-        progressMP.Maximum = Game.Player.MaximumMana;
-        progressHP.Value = Game.Player.Health;
-        progressMP.Value = Game.Player.Mana;
+            progressHP.Maximum = Game.Player.MaximumHealth;
+            progressMP.Maximum = Game.Player.MaximumMana;
+            progressHP.Value = Game.Player.Health;
+            progressMP.Value = Game.Player.Mana;
+        });
     }
 
     /// <summary>
@@ -80,8 +95,11 @@ public partial class Character : DoubleBufferedControl
     /// <exception cref="System.NotImplementedException"></exception>
     private void OnExpUpdate()
     {
-        progressEXP.Value = Game.Player.Experience;
-        progressEXP.Maximum = Game.ReferenceManager.GetRefLevel(Game.Player.Level).Exp_C;
+        this.SafeInvoke(() =>
+        {
+            progressEXP.Value = Game.Player.Experience;
+            progressEXP.Maximum = Game.ReferenceManager.GetRefLevel(Game.Player.Level).Exp_C;
+        });
     }
 
     /// <summary>
@@ -89,13 +107,16 @@ public partial class Character : DoubleBufferedControl
     /// </summary>
     private void OnLoadCharacter()
     {
-        lblPlayerName.Text = Game.Player.Name;
+        this.SafeInvoke(() =>
+        {
+            lblPlayerName.Text = Game.Player.Name;
 
-        OnLevelUp(Game.Player.Level);
-        OnLoadCharacterStats();
-        OnExpUpdate();
-        OnUpdateSP();
-        OnUpdateGold();
+            OnLevelUp(Game.Player.Level);
+            OnLoadCharacterStats();
+            OnExpUpdate();
+            OnUpdateSP();
+            OnUpdateGold();
+        });
     }
 
     /// <summary>
@@ -103,17 +124,20 @@ public partial class Character : DoubleBufferedControl
     /// </summary>
     private void OnAgentServerDisconnected()
     {
-        lblPlayerName.Text = LanguageManager.GetLang("LabelPlayerName");
-        lblLevel.Text = "0";
-        lblStr.Text = "0";
-        lblInt.Text = "0";
-        lblGold.Text = "0";
-        lblSP.Text = "0";
-        progressHP.Value = 0;
-        progressMP.Value = 0;
-        progressEXP.Value = 0;
-        progressHP.Maximum = 0;
-        progressMP.Maximum = 0;
-        progressEXP.Maximum = 0;
+        this.SafeInvoke(() =>
+        {
+            lblPlayerName.Text = LanguageManager.GetLang("LabelPlayerName");
+            lblLevel.Text = "0";
+            lblStr.Text = "0";
+            lblInt.Text = "0";
+            lblGold.Text = "0";
+            lblSP.Text = "0";
+            progressHP.Value = 0;
+            progressMP.Value = 0;
+            progressEXP.Value = 0;
+            progressHP.Maximum = 0;
+            progressMP.Maximum = 0;
+            progressEXP.Maximum = 0;
+        });
     }
 }

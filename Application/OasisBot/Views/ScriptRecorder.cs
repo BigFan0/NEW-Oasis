@@ -78,10 +78,13 @@ public partial class ScriptRecorder : UIWindow
 
     private void OnCastSkill(uint skillId)
     {
-        if (!_recording)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (!_recording)
+                return;
 
-        txtScript.AppendText($"cast {Game.ReferenceManager.GetRefSkill(skillId).Basic_Code}\n");
+            txtScript.AppendText($"cast {Game.ReferenceManager.GetRefSkill(skillId).Basic_Code}\n");
+        });
     }
 
     /// <summary>
@@ -90,10 +93,13 @@ public partial class ScriptRecorder : UIWindow
     /// <param name="command">The command.</param>
     private void AppendScriptCommand(string command)
     {
-        if (!_recording)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (!_recording)
+                return;
 
-        txtScript.AppendText(command + Environment.NewLine);
+            txtScript.AppendText(command + Environment.NewLine);
+        });
     }
 
     /// <summary>
@@ -133,50 +139,59 @@ public partial class ScriptRecorder : UIWindow
 
     private void OnFinishScript(bool error = false)
     {
-        if (_running)
+        this.SafeInvoke(() =>
         {
-            btnRun.Text = "▶";
-            labelStatus.Text = LanguageManager.GetLang("Idle");
-            _running = false;
-        }
-        else
-        {
-            labelStatus.Text = LanguageManager.GetLang("StopRunning");
+            if (_running)
+            {
+                btnRun.Text = "▶";
+                labelStatus.Text = LanguageManager.GetLang("Idle");
+                _running = false;
+            }
+            else
+            {
+                labelStatus.Text = LanguageManager.GetLang("StopRunning");
 
-            btnRun.Text = "⏹";
-            _running = true;
-        }
+                btnRun.Text = "⏹";
+                _running = true;
+            }
+        });
     }
 
     private void OnTalkRequest(uint entityId, TalkOption option)
     {
-        if (!_recording)
-            return;
-
-        if (!SpawnManager.TryGetEntity<SpawnedBionic>(entityId, out var entity))
-            return;
-
-        switch (option)
+        this.SafeInvoke(() =>
         {
-            case TalkOption.Store:
-                txtScript.AppendText($"buy {entity.Record.CodeName}\n");
-                break;
+            if (!_recording)
+                return;
 
-            case TalkOption.Trader:
-                txtScript.AppendText($"open-trade {entity.Record.CodeName}\n");
-                break;
-        }
+            if (!SpawnManager.TryGetEntity<SpawnedBionic>(entityId, out var entity))
+                return;
+
+            switch (option)
+            {
+                case TalkOption.Store:
+                    txtScript.AppendText($"buy {entity.Record.CodeName}\n");
+                    break;
+
+                case TalkOption.Trader:
+                    txtScript.AppendText($"open-trade {entity.Record.CodeName}\n");
+                    break;
+            }
+        });
     }
 
     private void StorageOpenRequest(uint entityId)
     {
-        if (!_recording)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (!_recording)
+                return;
 
-        if (!SpawnManager.TryGetEntity<SpawnedBionic>(entityId, out var entity))
-            return;
+            if (!SpawnManager.TryGetEntity<SpawnedBionic>(entityId, out var entity))
+                return;
 
-        txtScript.AppendText($"store {entity.Record.CodeName}\n");
+            txtScript.AppendText($"store {entity.Record.CodeName}\n");
+        });
     }
 
     private void OnNpcRepairRequest(uint entityId, byte type, byte slot)

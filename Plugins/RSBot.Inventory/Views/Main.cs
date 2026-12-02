@@ -99,6 +99,11 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     public void UpdateInventoryList()
     {
+        this.SafeInvoke(UpdateInventoryListCore);
+    }
+
+    private void UpdateInventoryListCore()
+    {
         if (!Visible)
             return;
 

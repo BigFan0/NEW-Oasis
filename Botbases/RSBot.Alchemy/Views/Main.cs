@@ -122,10 +122,13 @@ public partial class Main : DoubleBufferedControl
 
     private void OnAlchemy(AlchemyType type)
     {
-        if (IsDisposed || Disposing)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (IsDisposed || Disposing)
+                return;
 
-        ReloadItemList();
+            ReloadItemList();
+        });
     }
 
     /// <summary>

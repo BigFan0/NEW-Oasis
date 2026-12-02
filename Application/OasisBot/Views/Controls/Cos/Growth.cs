@@ -35,10 +35,13 @@ public partial class Growth : CosControlBase
     /// </summary>
     private void OnGrowthNameChange()
     {
-        if (Game.Player.Growth == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Growth == null)
+                return;
 
-        lblPetName.Text = Game.Player.Growth.Name;
+            lblPetName.Text = Game.Player.Growth.Name;
+        });
     }
 
     /// <summary>
@@ -46,16 +49,19 @@ public partial class Growth : CosControlBase
     /// </summary>
     private void OnGrowthLevelUp()
     {
-        if (Game.Player.Growth == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Growth == null)
+                return;
 
-        labelLevel.Text = "lv." + Game.Player.Growth.Level;
-        MiniCosControl.Level.Text = labelLevel.Text;
+            labelLevel.Text = "lv." + Game.Player.Growth.Level;
+            MiniCosControl.Level.Text = labelLevel.Text;
 
-        OnGrowthNameChange();
-        OnGrowthHealthUpdate();
-        OnGrowthHungerUpdate();
-        OnGrowthExperienceUpdate();
+            OnGrowthNameChange();
+            OnGrowthHealthUpdate();
+            OnGrowthHungerUpdate();
+            OnGrowthExperienceUpdate();
+        });
     }
 
     /// <summary>
@@ -63,14 +69,17 @@ public partial class Growth : CosControlBase
     /// </summary>
     private void OnGrowthHealthUpdate()
     {
-        if (Game.Player.Growth == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Growth == null)
+                return;
 
-        progressHP.Value = Game.Player.Growth.Health;
-        progressHP.Maximum = Game.Player.Growth.MaxHealth;
+            progressHP.Value = Game.Player.Growth.Health;
+            progressHP.Maximum = Game.Player.Growth.MaxHealth;
 
-        MiniCosControl.Hp.Value = Game.Player.Growth.Health;
-        MiniCosControl.Hp.Maximum = Game.Player.Growth.MaxHealth;
+            MiniCosControl.Hp.Value = Game.Player.Growth.Health;
+            MiniCosControl.Hp.Maximum = Game.Player.Growth.MaxHealth;
+        });
     }
 
     /// <summary>
@@ -78,11 +87,14 @@ public partial class Growth : CosControlBase
     /// </summary>
     private void OnGrowthExperienceUpdate()
     {
-        if (Game.Player.Growth == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Growth == null)
+                return;
 
-        progressEXP.Value = Game.Player.Growth.Experience;
-        progressEXP.Maximum = Game.Player.Growth.MaxExperience;
+            progressEXP.Value = Game.Player.Growth.Experience;
+            progressEXP.Maximum = Game.Player.Growth.MaxExperience;
+        });
     }
 
     /// <summary>
@@ -90,14 +102,17 @@ public partial class Growth : CosControlBase
     /// </summary>
     private void OnGrowthHungerUpdate()
     {
-        if (Game.Player.Growth == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Growth == null)
+                return;
 
-        progressHGP.Value = Game.Player.Growth.CurrentHungerPoints;
-        progressHGP.Maximum = Game.Player.Growth.MaxHungerPoints;
+            progressHGP.Value = Game.Player.Growth.CurrentHungerPoints;
+            progressHGP.Maximum = Game.Player.Growth.MaxHungerPoints;
 
-        MiniCosControl.Hgp.Value = Game.Player.Growth.CurrentHungerPoints;
-        MiniCosControl.Hgp.Maximum = Game.Player.Growth.MaxHungerPoints;
+            MiniCosControl.Hgp.Value = Game.Player.Growth.CurrentHungerPoints;
+            MiniCosControl.Hgp.Maximum = Game.Player.Growth.MaxHungerPoints;
+        });
     }
 
     public override void Initialize()

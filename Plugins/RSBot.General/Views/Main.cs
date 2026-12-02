@@ -233,7 +233,10 @@ internal partial class Main : DoubleBufferedControl
     /// <param name="info">The information.</param>
     private void OnLoadVersionInfo(VersionInfo info)
     {
-        lblVersion.Text = "v" + ((1000f + info.Version) / 1000f).ToString("0.000", CultureInfo.InvariantCulture);
+        this.SafeInvoke(() =>
+        {
+            lblVersion.Text = "v" + ((1000f + info.Version) / 1000f).ToString("0.000", CultureInfo.InvariantCulture);
+        });
     }
 
     /// <summary>

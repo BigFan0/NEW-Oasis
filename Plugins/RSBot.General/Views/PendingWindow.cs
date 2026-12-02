@@ -144,10 +144,13 @@ public partial class PendingWindow : UIWindowBase
 
     private void OnClock()
     {
-        if (!AutoLogin.Pending || !Visible)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (!AutoLogin.Pending || !Visible)
+                return;
 
-        PrintTime(labelMyWaitingTime, Kernel.TickCount - _startedTick);
+            PrintTime(labelMyWaitingTime, Kernel.TickCount - _startedTick);
+        });
     }
 
     private void PrintTime(Label label, int millisecond)

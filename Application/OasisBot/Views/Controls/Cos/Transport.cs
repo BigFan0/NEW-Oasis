@@ -55,13 +55,16 @@ public partial class Transport : CosControlBase
     /// </summary>
     private void OnUpdateTransportHealth()
     {
-        if (Game.Player.Transport == null)
-            return;
+        this.SafeInvoke(() =>
+        {
+            if (Game.Player.Transport == null)
+                return;
 
-        progressHP.Value = Game.Player.Transport.Health;
-        progressHP.Maximum = Game.Player.Transport.MaxHealth;
+            progressHP.Value = Game.Player.Transport.Health;
+            progressHP.Maximum = Game.Player.Transport.MaxHealth;
 
-        MiniCosControl.Hp.Value = Game.Player.Transport.Health;
-        MiniCosControl.Hp.Maximum = Game.Player.Transport.MaxHealth;
+            MiniCosControl.Hp.Value = Game.Player.Transport.Health;
+            MiniCosControl.Hp.Maximum = Game.Player.Transport.MaxHealth;
+        });
     }
 }

@@ -39,6 +39,11 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     private void LoadSettings()
     {
+        this.SafeInvoke(LoadSettingsCore);
+    }
+
+    private void LoadSettingsCore()
+    {
         const string key = "RSBot.Protection.";
 
         foreach (var checkbox in groupHPMP.Controls.OfType<CheckBox>())
@@ -199,7 +204,10 @@ public partial class Main : DoubleBufferedControl
     /// <param name="skill">The learned skill.</param>
     private void OnSkillLearned(SkillInfo skill)
     {
-        RefreshSkills();
+        this.SafeInvoke(() =>
+        {
+            RefreshSkills();
+        });
     }
 
     /// <summary>
@@ -215,7 +223,10 @@ public partial class Main : DoubleBufferedControl
     /// </summary>
     private void OnLoadCharacter()
     {
-        RefreshSkills();
+        this.SafeInvoke(() =>
+        {
+            RefreshSkills();
+        });
     }
 
     /// <summary>
@@ -244,12 +255,15 @@ public partial class Main : DoubleBufferedControl
 
     private void OnIncreaseStat()
     {
-        if (Game.Player.StatPoints < numIncInt.Value + numIncStr.Value)
+        this.SafeInvoke(() =>
         {
-            buttonRun.Text = "Run";
+            if (Game.Player.StatPoints < numIncInt.Value + numIncStr.Value)
+            {
+                buttonRun.Text = "Run";
 
-            _statIncreaseRunning = false;
-        }
+                _statIncreaseRunning = false;
+            }
+        });
     }
 
     private void buttonRun_Click(object sender, EventArgs e)

@@ -32,7 +32,10 @@ public partial class Entity : DoubleBufferedControl
 
     private void OnInitialized()
     {
-        lblEntityName.Text = LanguageManager.GetLang("LabelEntityName");
+        this.SafeInvoke(() =>
+        {
+            lblEntityName.Text = LanguageManager.GetLang("LabelEntityName");
+        });
     }
 
     /// <summary>
@@ -40,27 +43,30 @@ public partial class Entity : DoubleBufferedControl
     /// </summary>
     private void OnSelectEntity(SpawnedBionic entity)
     {
-        lblType.Text = string.Empty;
-        if (entity is SpawnedPlayer player)
-            lblEntityName.Text = player.Name;
-        else
-            lblEntityName.Text = entity.Record.GetRealName();
-
-        if (entity is SpawnedMonster monster)
+        this.SafeInvoke(() =>
         {
-            progressHP.Value = monster.Health;
-            progressHP.Maximum = monster.MaxHealth;
+            lblType.Text = string.Empty;
+            if (entity is SpawnedPlayer player)
+                lblEntityName.Text = player.Name;
+            else
+                lblEntityName.Text = entity.Record.GetRealName();
 
-            lblType.Text = monster.Rarity.GetName();
-        }
-        else
-        {
-            progressHP.Value = 100;
-            progressHP.Maximum = 100;
+            if (entity is SpawnedMonster monster)
+            {
+                progressHP.Value = monster.Health;
+                progressHP.Maximum = monster.MaxHealth;
 
-            if (Game.Player.State.DialogState is { IsInDialog: true })
-                lblType.Text = "<in conversation>";
-        }
+                lblType.Text = monster.Rarity.GetName();
+            }
+            else
+            {
+                progressHP.Value = 100;
+                progressHP.Maximum = 100;
+
+                if (Game.Player.State.DialogState is { IsInDialog: true })
+                    lblType.Text = "<in conversation>";
+            }
+        });
     }
 
     /// <summary>
@@ -68,21 +74,24 @@ public partial class Entity : DoubleBufferedControl
     /// </summary>
     private void OnUpdateEntityHp(SpawnedBionic entity)
     {
-        if (Game.SelectedEntity?.UniqueId != entity.UniqueId)
-            return;
-
-        if (!entity.HasHealth)
+        this.SafeInvoke(() =>
         {
-            progressHP.Value = 100;
-            progressHP.Maximum = 100;
-            return;
-        }
+            if (Game.SelectedEntity?.UniqueId != entity.UniqueId)
+                return;
 
-        if (entity is SpawnedMonster monster)
-        {
-            progressHP.Value = monster.Health;
-            progressHP.Maximum = monster.MaxHealth;
-        }
+            if (!entity.HasHealth)
+            {
+                progressHP.Value = 100;
+                progressHP.Maximum = 100;
+                return;
+            }
+
+            if (entity is SpawnedMonster monster)
+            {
+                progressHP.Value = monster.Health;
+                progressHP.Maximum = monster.MaxHealth;
+            }
+        });
     }
 
     /// <summary>
@@ -90,7 +99,10 @@ public partial class Entity : DoubleBufferedControl
     /// </summary>
     private void OnDeselectEntity()
     {
-        Clear();
+        this.SafeInvoke(() =>
+        {
+            Clear();
+        });
     }
 
     /// <summary>
@@ -98,7 +110,10 @@ public partial class Entity : DoubleBufferedControl
     /// </summary>
     private void OnKillSelectedEnemy()
     {
-        Clear();
+        this.SafeInvoke(() =>
+        {
+            Clear();
+        });
     }
 
     /// <summary>
@@ -106,7 +121,7 @@ public partial class Entity : DoubleBufferedControl
     /// </summary>
     private void OnAgentServerDisconnected()
     {
-        Clear();
+        this.SafeInvoke(Clear);
     }
 
     /// <summary>

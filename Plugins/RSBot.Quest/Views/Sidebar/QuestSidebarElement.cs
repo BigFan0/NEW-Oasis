@@ -82,47 +82,50 @@ public partial class QuestSidebarElement : DoubleBufferedControl
 
     public void RefreshQuests()
     {
-        if (Game.Player?.QuestLog == null)
+        this.SafeInvoke(() =>
         {
-            Visible = false;
-
-            return;
-        }
-
-        TrackedQuests = PlayerConfig.GetArray<uint>("RSBot.QuestLog.TrackedQuests").ToList();
-
-        lock (TrackedQuests)
-        {
-            var toRemove = new List<uint>();
-            var toAdd = new List<uint>();
-
-            foreach (var questId in TrackedQuests)
+            if (Game.Player?.QuestLog == null)
             {
-                if (!Game.Player.QuestLog.ActiveQuests.TryGetValue(questId, out _))
-                {
-                    toRemove.Add(questId);
+                Visible = false;
 
-                    continue;
-                }
-
-                if (!TryGetQuestItem(questId, out var questItem))
-                {
-                    toAdd.Add(questId);
-
-                    continue;
-                }
-
-                questItem!.Refresh();
+                return;
             }
 
-            foreach (var item in toRemove)
-                RemoveQuest(item);
+            TrackedQuests = PlayerConfig.GetArray<uint>("RSBot.QuestLog.TrackedQuests").ToList();
 
-            foreach (var item in toAdd)
-                AddQuest(item);
-        }
+            lock (TrackedQuests)
+            {
+                var toRemove = new List<uint>();
+                var toAdd = new List<uint>();
 
-        Refresh();
+                foreach (var questId in TrackedQuests)
+                {
+                    if (!Game.Player.QuestLog.ActiveQuests.TryGetValue(questId, out _))
+                    {
+                        toRemove.Add(questId);
+
+                        continue;
+                    }
+
+                    if (!TryGetQuestItem(questId, out var questItem))
+                    {
+                        toAdd.Add(questId);
+
+                        continue;
+                    }
+
+                    questItem!.Refresh();
+                }
+
+                foreach (var item in toRemove)
+                    RemoveQuest(item);
+
+                foreach (var item in toAdd)
+                    AddQuest(item);
+            }
+
+            Refresh();
+        });
     }
 
     private bool TryGetQuestItem(uint questId, out QuestItem? questItem)
