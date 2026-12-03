@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using RSBot.Core;
@@ -82,12 +82,12 @@ internal class GatewayLoginResponse : IPacketHandler
 
             case 4:
                 Log.WarnLang("ServerCheck");
-                AutoLogin.Handle();
+                AutoLogin.HandleAfterDelay();
                 break;
 
             case 5:
                 Log.WarnLang("ServerFull");
-                AutoLogin.Handle();
+                AutoLogin.HandleAfterDelay();
                 break;
 
             case 15:
@@ -113,7 +113,7 @@ internal class GatewayLoginResponse : IPacketHandler
             case 28: // isro block
             case 29: // ksro block
                 Log.WarnLang("ServerFull");
-                AutoLogin.Handle();
+                AutoLogin.HandleAfterDelay();
                 break;
 
             case 43:

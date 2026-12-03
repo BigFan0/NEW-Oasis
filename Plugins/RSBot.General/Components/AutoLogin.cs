@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -30,6 +30,25 @@ internal static class AutoLogin
     /// <summary>
     ///     Does the automatic login.
     /// </summary>
+    /// <summary>
+    ///     Retries the automated login after a short delay, so a rejected login
+    ///     (server busy/check/blocked) does not hammer the gateway and trigger
+    ///     "excessive login attempts" account locks.
+    /// </summary>
+    public static async void HandleAfterDelay(int delayMs = 8000)
+    {
+        try
+        {
+            await Task.Delay(delayMs);
+        }
+        catch
+        {
+            // ignored - best-effort delay
+        }
+
+        Handle();
+    }
+
     public static async void Handle()
     {
         if (Pending)
